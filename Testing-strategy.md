@@ -32,12 +32,12 @@ This project consists of
 
 We have created Metadata for a fake driver called NI-FAKE (Python module nifake). The metadata contains functions and attributes covering each scenario that the code-generator needs to handle, such as:
 
-    * Attributes for each type
-    * Functions that return multiple values
-    * Returning buffers of different types
-    * Returning buffers using different memory allocation strategies
-    * Functions with and without channel parameters
-    * Etc.
+* Attributes for each type
+* Functions that return multiple values
+* Returning buffers of different types
+* Returning buffers using different memory allocation strategies
+* Functions with and without channel parameters
+* Etc.
 
 The build generates NI-FAKE Python bindings just like it does for NI-DMM or NI-SWITCH... The purpose of the NI-FAKE Python bindings is to give us a single driver we can unit test that captures all the scenarios that the code generator must be able to handle.
 
