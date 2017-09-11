@@ -66,7 +66,7 @@ Their intent is to validate that the corresponding Python bindings:
     * It is provided by NI
     * It is validated by NI's internal testing of the drivers
 
-System tests run when a pull request is generated. The results will be posted to the pull request "check" section. These tests currently run on a system that is behind the National Instruments firewall so results for failing tests must be manually posted to the PR that failed.
+System tests run when a pull request is generated. The results will be posted to the pull request "check" section. These tests currently run on a [system](https://github.com/ni/nimi-python/wiki/System-test-machine-configuration) that is behind the National Instruments firewall so results for failing tests must be manually posted to the PR that failed.
 
 You can run system tests manually as well. The system they are executed on must have the driver runtime installed.
 
