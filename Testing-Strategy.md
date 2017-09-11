@@ -57,6 +57,7 @@ Their intent is to validate that the corresponding Python bindings:
 
 * Can load the driver runtime
 * Can call into driver runtime correctly
+* Use simulated devices
 * Don't have any errors in function metadata
     * Function calls go through correctly
     * Signature of public Python API is correct
@@ -65,6 +66,8 @@ Their intent is to validate that the corresponding Python bindings:
     * It is provided by NI
     * It is validated by NI's internal testing of the drivers
 
-System Tests do not run as part of the build, so they must be executed by hand for each driver. The system they are executed on must have the driver runtime installed.
+System tests run when a pull request is generated. The results will be posted to the pull request "check" section. These tests currently run on a system that is behind the National Instruments firewall so results for failing tests must be manually posted to the PR that failed.
+
+You can run system tests manually as well. The system they are executed on must have the driver runtime installed.
 
     python3 -m pytest src/nidmm/system_tests/
