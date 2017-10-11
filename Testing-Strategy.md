@@ -1,15 +1,6 @@
-# Project Overview
-
-This project consists of
-
-* **A [Mako](http://www.makotemplates.org)-based code generator** that given Python metadata creates Python bindings for a NI Modular Instruments driver (i.e. NI-SCOPE).
-* Per-driver metadata split into two parts:
-    * One is code-generated and supplied by NI using internal tools. While this is submitted to GitHub, it is not meant to be manually edited by developers.
-    * Second is "add-on" supplementary metadata that is specific to the Python bindings. This is manually created and edited by developers.
-
 # Testing Goals
 
-* Use both unit tests and system tests to provide comprehensive coverage
+* Use both unit tests and system tests to provide comprehensive automated test coverage
     * Unit tests test units of code _in isolation_. Interaction of each unit with the rest of the system is _mocked_. 
     * System tests test the code installed as it is used in production.
 * Minimize the barrier of entry for running tests
@@ -21,7 +12,7 @@ This project consists of
         * a.k.a. Integration testing
         * Call into driver runtimes, thus need NI software to be installed
             * This limits OS support to Windows
-        * Use device simulation, thus will *not* require NI hardware
+        * Use device simulation, thus *not* requiring NI hardware
 * Avoid redundant coverage
     * Do *not* test driver runtimes, just our interaction with them
     * System tests do *not* re-test anything covered by unit tests
@@ -66,7 +57,9 @@ Their intent is to validate that the corresponding Python bindings:
     * It is provided by NI
     * It is validated by NI's internal testing of the drivers
 
-System tests run when a pull request is generated. The results will be posted to the pull request "check" section. These tests currently run on a [system](https://github.com/ni/nimi-python/wiki/System-test-machine-configuration) that is behind the National Instruments firewall so results for failing tests must be manually posted to the PR that failed.
+Build and unit tests for all supported Python interpreters are run when a pull request is generated. We use the [Travis CI](https://travis-ci.org) service for this.
+
+System tests are also run when a pull request is generated. The results will be posted to the pull request "check" section. These tests currently run on [nimi-bot](https://github.com/ni/nimi-python/wiki/System-test-machine-configuration), Windows system that is behind the National Instruments firewall so results for failing tests must be manually posted to the PR that failed.
 
 You can run system tests manually as well. The system they are executed on must have the driver runtime installed.
 
