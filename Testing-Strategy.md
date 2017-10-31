@@ -59,7 +59,7 @@ Their intent is to validate that the corresponding Python bindings:
 
 Build and unit tests for all supported Python interpreters are run when a pull request is generated. We use the [Travis CI](https://travis-ci.org) service for this.
 
-System tests are also run when a pull request is generated. The results will be posted to the pull request "check" section. These tests currently run on [nimi-bot](nimi‐bot:-System-Test-machine), Windows system that is behind the National Instruments firewall so results for failing tests must be manually posted to the PR that failed.
+System tests are also run when a pull request is generated. The results will be posted to the pull request "check" section. These tests currently run on [nimi-bot](nimi‐bot-System-Test-machine), Windows system that is behind the National Instruments firewall so results for failing tests must be manually posted to the PR that failed.
 
 You can run system tests manually as well. The system they are executed on must have the driver runtime installed.
 
