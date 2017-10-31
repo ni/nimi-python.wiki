@@ -6,6 +6,7 @@
         * Session lifetime
         * Acquisition / Generation control
     * Use Exceptions for errors
+    * Use warnings package for warnings
     * Handle memory allocation
     * Return values rather than modify references
     * Use native Python datatypes as much as possible
