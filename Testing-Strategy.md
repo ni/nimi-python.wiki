@@ -44,12 +44,14 @@ In order to aid this, we also generate helper code in [mock_helper.py](https://g
 # System Tests
 
 System Tests are to be written for all the supported Modular Instruments drivers.
-Their intent is to validate that the corresponding Python bindings:
+Their intent is to validate that the corresponding Python bindings.
 
-* Can load the driver runtime
-* Can call into driver runtime correctly
-* Use simulated devices
-* Don't have any errors in function metadata
+They should:
+
+* Prove that bindings can load the driver runtime
+* Test that the correct calls make it to the driver runtime
+* Use simulated devices so that there's no requirement to have hardware in order to run
+* Verify we have no errors in function metadata
     * Function calls go through correctly
     * Signature of public Python API is correct
 * Attribute metadata doesn't *not* need to be validated here
@@ -57,9 +59,11 @@ Their intent is to validate that the corresponding Python bindings:
     * It is provided by NI
     * It is validated by NI's internal testing of the drivers
 
-Build and unit tests for all supported Python interpreters are run when a pull request is generated. We use the [Travis CI](https://travis-ci.org) service for this.
+Crucially, **system tests should not be testing the behavior of the underlying driver runtime**. This is outside their responsibility.
 
-System tests are also run when a pull request is generated. The results will be posted to the pull request "check" section. These tests currently run on [nimi-bot](nimi‐bot-System-Test-machine), Windows system that is behind the National Instruments firewall so results for failing tests must be manually posted to the PR that failed.
+Unit tests for the code generator and for the generated NI-FAKE driver bindings are run automatically when a pull request is generated. We use the [Travis CI](https://travis-ci.org) service for this.
+
+System tests for all supported drivers are also run when a pull request is generated. The results will be posted to the pull request "check" section. These tests currently run on [nimi-bot](nimi‐bot-System-Test-machine), Windows system that is behind the National Instruments firewall so results for failing tests must be manually posted to the PR that failed.
 
 You can run system tests manually as well. The system they are executed on must have the driver runtime installed.
 
