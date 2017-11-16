@@ -41,4 +41,5 @@ These are the valid values for the `size` metadata:
                       parameter is omitted from the public Python API.
             'len':    Used for input arrays, the size is determined by calling len() on the parameter.
                       The size parameter from the C function is omitted from the public Python API.
+    'python-code':    The 'value' is actual python code from the aspect of session.py
 
