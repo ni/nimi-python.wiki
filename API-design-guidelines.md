@@ -24,6 +24,9 @@
     * Don't include functions that are simple wrappers around setting/getting an attribute
         * Redundancy means confusion
         * Don't get type safety benefit that you get in C function
+    * If there's debate on whether a function should be included or not, then don't.
+        * Trivial to add if needed.
+        * Hard to remove once added. 
 
 * Have default values for methods
     * For the most part, defaults are a subset of the defaults in the corresponding LabVIEW VIs
