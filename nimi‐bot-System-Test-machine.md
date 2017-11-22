@@ -19,17 +19,17 @@ You can give commands to the system test runner via comments on the pull request
 1. Install Chrome
 1. Update everything
 1. Shutdown & take snapshot (if using a Virtual Machine)
-1. Install Python 3.6
-      1. Add to path
-      1. Customize
-      1. Install for all users
-      1. Set install path to Python36
-1. 'pip install tox'
+1. Install Python 2.7 and 3.6, 32 bit and 64 bit
+    * Install locations should be `c:\python27`, `c:\python27-32`, `c:\python36`, and `c:\python36-32` as appropriate
+    * Copy c:\python36\python.exe to c:\python36\python3.exe
+1. `pip install tox tox-globinterpreter`
+1. `tox --scan c:/python*/python.exe c:/python3*/python3.exe`
+    * This is to allow selecting 32 bit in tox
 1. Install mingw from https://sourceforge.net/projects/mingw/files/latest/download
 1. Using installation manager, install mingw-developer-tools
 1. Add "C:\MinGW\msys\1.0\bin" to path
 1. Create simulated devices in MAX
-1. Command: "tox -e clean,codegen PYTHON_CMD=python && tox -e system_tests"
+1. Command: `tox -e clean,codegen && tox -e system_tests`
 1. Snapshot (if using virtual machine)
 1. Disable NI web server
     1. Goto localhost:3582
