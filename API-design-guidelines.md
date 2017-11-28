@@ -33,6 +33,18 @@
         * Don't have as many defaults as LabVIEW APIs, where they went overboard.
         * Deviate from LabVIEW defaults only in very specific cases (i.e. open session with reset=False)
 
+* Encourage use of cross-device trigger routing by making the method parameters / attributes for terminals simple str, rather than an enum of pre-defined strings.
+    * For example: `session_to_dev1.digital_edge_measure_trigger_input_terminal = '/Dev2/SourceCompleteEvent'
+    * This trades off discoverability for power and ease-of-use in large triggering applications.
+        * In LabVIEW APIs such as NI-DCPower and DAQmx, I/O controls are auto-populated with actual available terminals.
+        * In LabVIEW APIs such as NI-FGEN and NI-SCOPE, enums obscure this powerful feature.
+        * In future revisions of our Python APIs, a better solution (programmatically generated docstring and/or enums?) can be devised.
+        * Sadly this doesn't apply to NI-DMM and NI-SWITCH because these drivers have not been updated to support NI's routing subsustem.
+    * We went this route (pun intended) because NI's routing subsystem will:
+        * Find _and_ reserve free routing resources such as PXI trigger lines for you.
+        * Reuse routing resources when appropriate.
+        * Program intermediate hardware such as bridges between segments on 18-slot PXI chassis.
+
 * Provide high-performance alternative to Python lists for reading/writing waveforms
     * Based on numpy arrays
     * "Advanced" API for users who need it or care about it
