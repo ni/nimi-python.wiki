@@ -27,7 +27,7 @@ We specify a `size` metadata which points to a dictionary with two keys: `mechan
 
 These are the valid values for the `size` metadata:
 
-      'fixed':        The size is known at compile time, usually defined by the API.
+          'fixed':    The size is known at compile time, usually defined by the API.
                       'value' should be an int indicating the size that the passed-in array must have.
       'passed-in':    The size of the array parameter is specified in another parameter.
                       'value' should be the name of the parameter through which this is specified.
@@ -42,4 +42,30 @@ These are the valid values for the `size` metadata:
             'len':    Used for input arrays, the size is determined by calling len() on the parameter.
                       The size parameter from the C function is omitted from the public Python API.
     'python-code':    The 'value' is actual python code from the aspect of session.py
+
+# Method templates
+
+We sometimes need to generate multiple instances of a given function. For example, we might want one instance to use intrinsic Python types and the other to take and/or return high performance `numpy` types.
+
+With the 'method_templates' entry per function. This value associated with this key is an array of dictionaries. Each dictionary should have to key:value pairs.
+1. 'filename': '<file base name>'
+1. 'method_python_name_suffix': '<string that some templates will add to the method name>'
+
+'filename' should be the base name of the template to include in a higher level mako template. The search path for these included files will be ./build/templates/\<target filename\>/ and ./src/\<driver\>/templates/\<target filename\> 
+
+The extension will be added as appropriate for the file being generated.
+
+This is currently used in two location:
+1. session.py - method definition
+1. function.rst - method documentation
+
+If there is no 'method_templates' for a given function, the following default will be added:
+```python
+'method_templates': [{ 'filename': 'default_method', 'method_python_name_suffix': '', }],
+```
+
+Example:
+* Function only has default
+* During session.py generation, `/build/templates/session.py/default_method.py.mako` will be included
+* During functions.rst generation, `/build/templates/functions.rst/default_method.rst.mako` will be included
 
