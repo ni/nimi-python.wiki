@@ -53,9 +53,9 @@ For this, you can specify the 'method_templates' key per function. The value ass
 2. 'documentation_filename': '<file base name>'
 3. 'method_python_name_suffix': 'string'
 
-'session_filename' should be the base name of the MAKO template that will be included by the higher level session.py.mako template in order to expand the implementation of that function. The generator will append to the beginning and to the end of this string before including the file: "session.py/<file base name>.py.mako".
+'session_filename' should be the base name of the MAKO template that will be included by the higher level session.py.mako template in order to expand the implementation of that function. The generator will append to the beginning and to the end of this string before including the file: `"session.py/<file base name>.py.mako"`.
 
-'documentation_filename' should be the base name of the MAKO template that will be included by the higher level functions.rst.mako template in order to expand the documentation of that function. The generator will append to the beginning and to the end of this string before including the file: "functions.rst/<file base name>.rst.mako". You may specify `None` as the value of this if the function is marked as `'codegen_method':'no'` or `'codegen_method':'private'` because no documentation is generated for those anyway.
+'documentation_filename' should be the base name of the MAKO template that will be included by the higher level functions.rst.mako template in order to expand the documentation of that function. The generator will append to the beginning and to the end of this string before including the file: `"functions.rst/<file base name>.rst.mako"`. You may specify `None` as the value of this if the function is marked as `'codegen_method':'no'` or `'codegen_method':'private'` because no documentation is generated for those anyway.
 
 'method_python_name_suffix' is a suffix that the generator will append to the python_name of the function.
 
