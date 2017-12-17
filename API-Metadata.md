@@ -47,25 +47,26 @@ These are the valid values for the `size` metadata:
 
 We sometimes need to generate multiple instances of a given function. For example, we might want one instance to use intrinsic Python types and the other to take and/or return high performance `numpy` types.
 
-With the 'method_templates' entry per function. This value associated with this key is an array of dictionaries. Each dictionary should have to key:value pairs.
-1. 'filename': '<file base name>'
-1. 'method_python_name_suffix': '<string that some templates will add to the method name>'
+For this, you can specify the 'method_templates' key per function. The value associated with this key is an array of dictionaries. Each dictionary should have three key:value pairs.
 
-'filename' should be the base name of the template to include in a higher level mako template. The search path for these included files will be ./build/templates/\<target filename\>/ and ./src/\<driver\>/templates/\<target filename\> 
+1. 'session_filename': '<file base name>'
+2. 'documentation_filename': '<file base name>'
+3. 'method_python_name_suffix': 'string'
 
-The extension will be added as appropriate for the file being generated.
+'session_filename' should be the base name of the MAKO template that will be included by the higher level session.py.mako template in order to expand the implementation of that function. The generator will append to the beginning and to the end of this string before including the file: "session.py/<file base name>.py.mako".
+
+'documentation_filename' should be the base name of the MAKO template that will be included by the higher level functions.rst.mako template in order to expand the documentation of that function. The generator will append to the beginning and to the end of this string before including the file: "functions.rst/<file base name>.rst.mako". You may specify `None` as the value of this if the function is marked as `'codegen_method':'no'` or `'codegen_method':'private'` because no documentation is generated for those anyway.
+
+'method_python_name_suffix' is a suffix that the generator will append to the python_name of the function.
 
 This is currently used in two location:
 1. session.py - method definition
 1. function.rst - method documentation
 
-If there is no 'method_templates' for a given function, the following default will be added:
-```python
-'method_templates': [{ 'filename': 'default_method', 'method_python_name_suffix': '', }],
-```
+If there is no 'method_templates' for a given function, defaults are used.
 
 Example:
+
 * Function only has default
 * During session.py generation, `/build/templates/session.py/default_method.py.mako` will be included
 * During functions.rst generation, `/build/templates/functions.rst/default_method.rst.mako` will be included
-
