@@ -31,6 +31,15 @@
     * Trivial to add if needed
     * Hard to remove once added 
 
+### Enums
+
+* Don't use enums instead of constants
+    * LabVIEW APIs provide constants as ring controls or enums. Don't do that for Python.
+* Don't use enums when a bool will do
+    * C uses ViBool but provides named constants. Don't do that for Python.
+    * LabVIEW APIs provide ring controls or enums. Don't do that for Python.
+    * We think this is more obvious for Python clients.
+
 ### Default values for methods
 
 * For the most part, defaults are a subset of the defaults in the corresponding LabVIEW VIs
