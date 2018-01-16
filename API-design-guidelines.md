@@ -16,7 +16,7 @@
 
 * Method names will be derived from C function names
 * Enums:
-    * Names will be derived from LabVIEW control names (C API has no enums)
+    * Names will be derived from CVI FP names (C API has no enums)
     * Values will be derived from C constant names
 
 ### Deviate from C APIs in the following ways
