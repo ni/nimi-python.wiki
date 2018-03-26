@@ -1,14 +1,16 @@
 ### Be "Pythonic"
 
+* Use [Zen of Python](https://www.python.org/dev/peps/pep-0020/#id3) as guiding principles
 * Follow Python coding conventions
 * Use classes to represent each API session
 * Expose API properties as properties of Session
+    * Or of Repeated Capabilities object: `session.channels[0].my_property`
 * Use context managers where appropriate:
     * Session lifetime
     * Acquisition / Generation control
 * Use Exceptions for errors
 * Use warnings package for warnings
-* Handle memory allocation
+* Handle memory allocation for the user
 * Return values rather than modify references
 * Use native Python datatypes as much as possible
 
@@ -29,16 +31,19 @@
     * Clients don't get type safety benefit that you get in C function anyway
 * If there's debate on whether a function should be included or not, then don't include it
     * Trivial to add if needed
-    * Hard to remove once added 
+    * Hard to remove once added
+* Create "fancy" functions on a case-by-case basis
+    * Hand-coded Python wrappers replace what would be generated
+    * Example: [niscope.Session.fetch](http://nimi-python.readthedocs.io/en/master/niscope/functions.html#niscope.Session.fetch)
 
 ### Enums
 
-* Don't use enums instead of constants
-    * LabVIEW APIs provide constants as ring controls or enums. Don't do that for Python.
+* Don't use enums as constants
+    * LabVIEW APIs provide constants as ring controls or enums. Don't do that for Python
 * Don't use enums when a bool will do
-    * C uses ViBool but provides named constants. Don't do that for Python.
-    * LabVIEW APIs provide ring controls or enums. Don't do that for Python.
-    * We think this is more obvious for Python clients.
+    * C uses ViBool but provides named constants. Don't do that for Python
+    * LabVIEW APIs provide ring controls or enums. Don't do that for Python
+    * We think this is more obvious for Python clients
 
 ### Default values for methods
 
@@ -65,7 +70,7 @@
 ### Provide high-performance alternative to Python lists for waveforms
 
 * Python lists are slow and inefficient for large data sets
-* Based on numpy arrays
+* Use [`numpy.array`](https://docs.scipy.org/doc/numpy-1.13.0/reference/generated/numpy.array.html) and [`array.array`](https://docs.python.org/3/library/array.html)
 * "Advanced" API for users who need it or care about it
 
 ### Disclaimer
@@ -74,4 +79,4 @@ We acknowledge that we could go further and provide more OOP abstractions simila
 
 We could also have further improved the signatures of some functions had we designed these Python APIs by hand and from scratch.
 
-However, in order to keep things simple, reduce the scope of the project, and make code-generation viable, we have decided against it.
+However, in order to keep things simple, reduce the scope of the project, and make code-generation viable, we have decided against it. Feel free to open an issue if you disagree.
