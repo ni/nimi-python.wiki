@@ -8,8 +8,9 @@
 * Use context managers where appropriate:
     * Session lifetime
     * Acquisition / Generation control
+    * Session locking (synchronization)
 * Use Exceptions for errors
-* Use warnings package for warnings
+* Use `warnings` package for warnings
 * Handle memory allocation for the user
 * Return values rather than modify references
 * Use native Python datatypes as much as possible
@@ -24,6 +25,7 @@
 ### Deviate from C APIs in the following ways
 
 * No support for external calibration
+* No support for IVI-specific functions that don't apply to Python (class driver-only, interchangeability stuff, etc.)
 * Don't include obsolete functions / properties
     * Anything obsoleted after 1.0 release will need to be handled differently
 * Don't include functions that are simple wrappers around setting/getting an attribute
@@ -40,8 +42,8 @@
 
 * Don't use enums as constants
     * LabVIEW APIs provide constants as ring controls or enums. Don't do that for Python
-* Don't use enums when a bool will do
-    * C uses ViBool but provides named constants. Don't do that for Python
+* Don't use enums when a `bool` will do
+    * C uses `ViBoolean` but provides named constants. Don't do that for Python
     * LabVIEW APIs provide ring controls or enums. Don't do that for Python
     * We think this is more obvious for Python clients
 
