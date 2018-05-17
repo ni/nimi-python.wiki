@@ -28,6 +28,7 @@
 * No support for IVI-specific functions that don't apply to Python (class driver-only, interchangeability stuff, etc.)
 * Don't include obsolete functions / properties
     * Anything obsoleted after 1.0 release will need to be handled differently
+    * Anything that's there but can only be used by devices that use "Traditional DAQ" driver
 * Don't include functions that are simple wrappers around setting/getting an attribute
     * Redundancy means confusion
     * Clients don't get type safety benefit that you get in C function anyway
