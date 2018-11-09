@@ -82,4 +82,4 @@ We acknowledge that we could go further and provide more OOP abstractions simila
 
 We could also have further improved the signatures of some functions had we designed these Python APIs by hand and from scratch.
 
-However, in order to keep things simple, reduce the scope of the project, and make code-generation viable, we have decided against it. Feel free to open an issue if you disagree.
+However, in order to keep things simple, reduce the scope of the project, and make code-generation viable, we have decided against it. Feel free to [open an issue](https://github.com/ni/nimi-python/issues/new) if you disagree.
