@@ -37,9 +37,9 @@ It also means that we can use code-coverage tools on NI-FAKE unit tests, because
 
 ## mock_helper.py ([204](https://github.com/ni/nimi-python/issues/204))
 
-As part of our code-generation, a class for each driver is generated that handles the function calls into the driver runtime. This class is [library.Library](https://github.com/ni/nimi-python/blob/master/generated/nifake/library.py) and uses [ctypes](https://docs.python.org/3/library/ctypes.html) in its implementation. This object is what we mock or "stub out" when unit testing.
+As part of our code-generation, a class for each driver is generated that handles the function calls into the driver runtime. This class is [_library.Library](https://github.com/ni/nimi-python/blob/master/generated/nifake/_library.py) and uses [ctypes](https://docs.python.org/3/library/ctypes.html) in its implementation. This object is what we mock or "stub out" when unit testing.
 
-In order to aid this, we also generate helper code in [mock_helper.py](https://github.com/ni/nimi-python/blob/master/build/templates/mock_helper.py.mako). It aids setting up expectation and side effects when mocking library.Library.
+In order to aid this, we also generate helper code in [mock_helper.py](https://github.com/ni/nimi-python/blob/master/build/templates/_mock_helper.py.mako). It aids setting up expectation and side effects when mocking library.Library.
 
 # System Tests
 
@@ -54,7 +54,7 @@ They should:
 * Verify we have no errors in function metadata
     * Function calls go through correctly
     * Signature of public Python API is correct
-* Attribute metadata doesn't *not* need to be validated here
+* Attribute metadata does *not* need to be validated here
     * It is fully code-generated
     * It is provided by NI
     * It is validated by NI's internal testing of the drivers
