@@ -36,6 +36,7 @@ These steps assume using VMWare Workstation.
     1. SSH Build Agents plugin
     1. Timestamper
     1. xUnit plugin
+    1. Throttle concurrent builds
 1. Reboot Jenkins server
 1. Add credential for computer login (administrator/****?)
 1. Add node for each agent
