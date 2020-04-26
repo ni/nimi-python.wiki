@@ -19,7 +19,7 @@ These steps assume using VMWare Workstation.
 1. Edit "Jenkins Server" to have 4GB
 1. Start all VMs
 1. Rename all computers to have reasonable names (nimibot-jenkins, nimibot-win-32-1, nimibot-win-64-1)
-1. On agent machines, add another 60 GB driver, map to c:\JenkinsAgent
+1. On agent machines, add another 60 GB drive, map to c:\JenkinsAgent
 1. [Download and install Jenkins LTS](https://jenkins.io/download)
 1. Let Jenkins install default plugins
 1. Install additional plugins:
