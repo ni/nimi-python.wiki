@@ -6,6 +6,14 @@ These VMs consist of a Jenkins-based coordinator and several agents. The agents 
 
 Because `nimi-bot` sits inside NI's firewall, external contributors cannot see the logs. An admin with access to NI's network needs to copy failing logs manually to the PR ([#1196](https://github.com/ni/nimi-python/issues/1196)).
 
+`nimi-bot` consists of the following Virtual Machines:
+
+1. `nimibot-jenkins`: Windows 10 64-bit system acting as coordinator.
+2. `nimi-win32-1`, `nimi-win32-2`, `nimi-win32-3`: Windows 10 64-bit system with 32-bit Python interpreters. 
+3. `nimi-win64-1`, `nimi-win64-2`, `nimi-win64-3`: Windows 10 64-bit system with 64-bit Python interpreters. 
+
+There are no Linux agents, in spite of some drivers having Linux support. See [#1139](https://github.com/ni/nimi-python/issues/1139).
+
 ### Commands to system test runner
 You can give commands to the system test runner via comments on the pull request.
 
