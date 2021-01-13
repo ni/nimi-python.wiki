@@ -1,3 +1,11 @@
+### What is nimi-bot
+
+A collection of Virtual Machines behind the National Instruments firewall that monitor the `nimi-python` repository for PRs and automatically run all the system tests on supported environments.
+
+These VMs consist of a Jenkins-based coordinator and several agents. The agents have all the driver runtimes installed and execute the tests for a single driver in a single environment (example: `system-tests/win64/nifgen`).
+
+Because `nimi-bot` sits inside NI's firewall, external contributors cannot see the logs. An admin with access to NI's network needs to copy failing logs manually to the PR ([#1196](https://github.com/ni/nimi-python/issues/1196)).
+
 ### Commands to system test runner
 You can give commands to the system test runner via comments on the pull request.
 
