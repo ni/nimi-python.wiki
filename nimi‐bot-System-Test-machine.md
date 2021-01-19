@@ -56,3 +56,13 @@ You can give commands to the system test runner via comments on the pull request
 1. Install "GitHub pull request builder plugin"
 1. Configure according to https://github.com/jenkinsci/ghprb-plugin
 1. Create job with GitHub pull request as the trigger
+
+### Troubleshooting
+Sometimes, system test execution runs into infrastructure issues with errors like:
+
+* **FATAL: command execution failed java.io.EOFException**
+* **ERROR: Connection was broken: java.io.EOFException**
+* **ERROR: invocation failed (exit code 1), logfile: C:\JenkinsAgent\1\workspace\nimi-bot\win64\.tox\py38-nidcpower-system_tests\log\py38-nidcpower-system_tests-12.log**
+* **OSError: [WinError 483] The request failed due to a fatal device hardware error: 'C:\\JenkinsAgent\\1\\workspace\\nimi-bot\\win64\\.tox\\.tmp\\package\\9'**
+
+If you encounter such issues, delete the Jenkins workspace at `C:\JenkinsAgent\<instance>\workspace and reboot the agent.
