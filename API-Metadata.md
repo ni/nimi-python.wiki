@@ -70,3 +70,18 @@ Example:
 * Function only has default
 * During session.py generation, `/build/templates/session.py/default_method.py.mako` will be included
 * During functions.rst generation, `/build/templates/functions.rst/default_method.rst.mako` will be included
+
+# The IVI Dance
+
+(sing to the tune of The Hokey Pokey)
+
+```
+You pass NULL pointer in,
+You get an error back,
+That's not an error, no,
+It's actually the size.
+
+You allocate the buffer.
+And you pray that you won't crash.
+And that's how you IVI Dance.
+```
