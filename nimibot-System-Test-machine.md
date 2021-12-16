@@ -4,7 +4,7 @@ A collection of Virtual Machines behind the National Instruments firewall that m
 
 These VMs are self hosted Azure Pipelines agents. The agents have all the driver runtimes installed, can execute system tests for all the supported drivers. Each driver systems tests are run in separate tox environment.
 
-Because nimibot sits inside NI's firewall, external contributors cannot see the logs. An admin with access to NI's network needs to copy failing logs manually to the pull request (#1196).
+Because nimibot sits inside NI's firewall, external contributors cannot see the logs. An admin with access to NI's network needs to copy failing logs manually to the pull request ([#1196](https://github.com/ni/nimi-python/issues/1196)).
 
 nimibot consists of the following Virtual Machines:
 * nimibot-win-32: Windows 10 64-bit system with 32-bit Python interpreters.
@@ -39,6 +39,6 @@ nimibot will not run system tests on pull request from GitHub users that are not
 
 **Troubleshooting**
 
-ERROR: Could not find a version that satisfies the requirement. see #1658
+ERROR: Could not find a version that satisfies the requirement. see [#1658](https://github.com/ni/nimi-python/issues/1658)
 
 If you encounter above issue please rerun the failed jobs.
