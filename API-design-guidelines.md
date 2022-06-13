@@ -47,6 +47,7 @@
     * C uses `ViBoolean` but provides named constants. Don't do that for Python
     * LabVIEW APIs provide ring controls or enums. Don't do that for Python
     * We think this is more obvious for Python clients
+    * If and when a third choice is introduced, we can switch to an enum while maintaining source compatibility thanks to the dynamic nature of Python.
 
 ### Default values for methods
 
