@@ -63,7 +63,7 @@ Crucially, **system tests should not be testing the behavior of the underlying d
 
 Unit tests for the code generator and for the generated NI-FAKE driver bindings are run automatically when a pull request is generated. We use the [Travis CI](https://travis-ci.org) service for this.
 
-System tests for all supported drivers are also run when a pull request is generated. The results will be posted to the pull request "check" section. These tests will automatically run on [nimi-bot](nimi‐bot-System-Test-machine)
+System tests for all supported drivers are also run when a pull request is generated. The results will be posted to the pull request "check" section. These tests will automatically run on [nimibot](nimibot-System-Test-machine)
 You can run system tests manually as well. The system they are executed on must have the driver runtime installed.
 
     python3 -m pytest src/nidmm/system_tests/
